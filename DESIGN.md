@@ -3,9 +3,9 @@
 ## Purpose and Scope
 
 Host-only circuit structural state and immutable mutation integration.
-Parent: [LSI](../DESIGN.md). The affected child is
-[CircuitDesignDatabaseSchema](Sources/CircuitDesignDatabaseSchema/DESIGN.md).
-The existing runtime adapter retains database publication ownership.
+Parent: [LSI](../DESIGN.md). Children are
+[Schema](Sources/CircuitDesignDatabaseSchema/DESIGN.md) and
+[Runtime](Sources/CircuitDesignDatabaseRuntimeAdapter/DESIGN.md).
 
 ## Responsibilities and Boundaries
 
@@ -19,6 +19,7 @@ API, solver, PWL shape validation or qualification policy is introduced.
 | Design | Relationship | Contract Used | Summary | Cautions |
 |---|---|---|---|---|
 | [Schema](Sources/CircuitDesignDatabaseSchema/DESIGN.md) | child | State and scalar patch | Parameter admission | Preserve value kind |
+| [Runtime](Sources/CircuitDesignDatabaseRuntimeAdapter/DESIGN.md) | child | Exact publication/read | SQLite-backed lifecycle | Preserve single structural facet |
 | [CoreSpice IR](../CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | Ordered realVector | Domain parameter authority | Exact revision is owned by Package.swift |
 | [DesignDatabase](../DesignDatabase/DESIGN.md) | depends on | Exact candidate publication | Storage authority | Payload framing and binding remain v1 |
 

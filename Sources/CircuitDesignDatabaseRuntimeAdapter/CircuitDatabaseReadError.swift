@@ -5,6 +5,7 @@ public enum CircuitDatabaseReadError: Error, Sendable, Hashable {
     case unsupportedSnapshotImplementation
     case invalidBudget
     case pageBudgetExceeded(limit: Int)
+    case documentByteBudgetExceeded(limit: Int, requested: UInt64)
     case missingFacetPages
     case inconsistentPageMetadata
     case nonContiguousPages

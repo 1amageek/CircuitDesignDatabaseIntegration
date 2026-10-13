@@ -13,18 +13,16 @@ public struct CircuitDesignDatabaseSnapshotReader:
         budget: CircuitDatabaseReadBudget
     ) async throws -> CircuitDatabaseState? {
         let facetID = try CircuitDatabaseFacet.structural.designFacetID
-        guard let expectedRoot = snapshot.facetRoots.first(where: {
-            $0.facetID == facetID
-        })?.digest else {
-            return nil
-        }
         guard let runtimeSnapshot = snapshot as? DesignDatabaseRuntimeSnapshot else {
             throw CircuitDatabaseReadError.unsupportedSnapshotImplementation
         }
         return try await runtimeSnapshot.withRuntimeReads(
             maximumReadCount: try budget.runtimeReadCount
         ) { reads in
-            try await CircuitDatabaseRuntimeReader().read(
+            guard let expectedRoot = snapshot.facetRoots.first(where: {
+                $0.facetID == facetID
+            })?.digest else { return nil }
+            return try await CircuitDatabaseRuntimeReader().read(
                 expectedRoot: expectedRoot,
                 from: reads,
                 budget: budget

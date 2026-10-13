@@ -23,8 +23,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
-        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "11df4ff7d905d642b5935defb3bc1fbcfefda038"),
-        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "f2bd5861610cfc10aae2395d287b0c6a5789c6ed"),
+        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "a40435415a690ae515e0a65150b1e612fe0a4847"),
+        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "0e51429759165a13b2b2da968f968f8a8ee35155"),
         .package(
             url: "https://github.com/1amageek/database-kit.git",
             exact: "26.0809.4"
@@ -62,7 +62,8 @@ let package = Package(
                 .product(name: "DesignDatabaseCore", package: "DesignDatabase"),
                 .product(name: "DesignDatabaseRuntime", package: "DesignDatabase"),
                 .product(name: "Database", package: "database-framework"),
-            ]
+            ],
+            exclude: ["DESIGN.md"]
         ),
         .testTarget(
             name: "CircuitDesignDatabaseIntegrationTests",

@@ -1,10 +1,10 @@
 import CircuiteFoundation
 import CircuiteFoundationCrypto
-import CircuitDesignDatabaseSchema
 import Database
 import DatabaseTypesFoundation
 import DesignDatabaseRuntime
 import Foundation
+import CircuitDesignDatabaseSchema
 
 public struct CircuitDatabaseRuntimeReader: Sendable {
     public init() {}
@@ -26,6 +26,7 @@ public struct CircuitDatabaseRuntimeReader: Sendable {
         var pages: [CircuitDatabaseFacetPage] = []
         pages.reserveCapacity(min(budget.maximumPageCount, budget.pageFetchLimit))
         var continuation: DatabaseScanContinuation?
+        var payloadByteCount = 0
         repeat {
             let page = try await reads.scan(
                 CircuitDatabaseFacetPage.self,
@@ -33,26 +34,34 @@ public struct CircuitDatabaseRuntimeReader: Sendable {
                 after: continuation,
                 limit: budget.pageFetchLimit
             )
-            pages.append(contentsOf: page.items)
-            guard pages.count <= budget.maximumPageCount else {
+            guard page.items.count <= budget.maximumPageCount - pages.count else {
                 throw CircuitDatabaseReadError.pageBudgetExceeded(
                     limit: budget.maximumPageCount
                 )
             }
+            for item in page.items {
+                _ = try budget.documentCapacity(item.documentByteCount)
+                payloadByteCount = try budget.addingPayloadBytes(item.payload.count, to: payloadByteCount)
+            }
+            pages.append(contentsOf: page.items)
             continuation = page.continuation
         } while continuation != nil
-        return try decode(pages: pages, expectedRoot: expectedRoot)
+        return try decode(pages: pages, expectedRoot: expectedRoot,
+                          payloadByteCount: payloadByteCount, budget: budget)
     }
 
     private func decode(
         pages: [CircuitDatabaseFacetPage],
-        expectedRoot: ContentDigest
+        expectedRoot: ContentDigest,
+        payloadByteCount: Int,
+        budget: CircuitDatabaseReadBudget
     ) throws -> CircuitDatabaseState {
         guard let first = pages.first else {
             throw CircuitDatabaseReadError.missingFacetPages
         }
         let ordered = pages.sorted { $0.ordinal < $1.ordinal }
-        guard first.pageCount == UInt64(ordered.count),
+        guard first.documentDigest == expectedRoot.hexadecimalValue,
+              first.pageCount == UInt64(ordered.count),
               ordered.allSatisfy({ page in
                   page.facetID == CircuitDatabaseFacet.structural.rawValue
                       && page.pageCount == first.pageCount
@@ -66,8 +75,11 @@ public struct CircuitDatabaseRuntimeReader: Sendable {
                 throw CircuitDatabaseReadError.nonContiguousPages
             }
         }
-        guard let capacity = Int(exactly: first.documentByteCount) else {
-            throw CircuitDatabaseReadError.inconsistentPageMetadata
+        let capacity = try budget.documentCapacity(first.documentByteCount)
+        guard payloadByteCount == capacity else {
+            throw CircuitDatabaseReadError.byteCountMismatch(
+                expected: first.documentByteCount, actual: UInt64(payloadByteCount)
+            )
         }
         var data = Data()
         data.reserveCapacity(capacity)
