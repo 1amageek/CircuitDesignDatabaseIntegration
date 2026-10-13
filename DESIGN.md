@@ -46,3 +46,14 @@ Schema and parameter patch tests exercise the actual projection, canonical codec
 public applier and failures. Existing runtime tests own immutable publication.
 Xcircuite and Studio must adopt the verified immutable integration revision before
 compiling and testing their callers. This evidence does not qualify waveform physics.
+
+## Final Dependency Floor Compatibility
+
+[Package.swift](Package.swift) owns the final exact CircuiteFoundation, CoreSpice
+and DesignDatabase selectors. Their consumed canonical Core/Crypto/Foundation,
+circuit-domain and database source contracts are unchanged. The existing actual
+SQLite `candidateRoundTrip` test verifies this caller's publication, scalar
+source-artifact-changing replacement, retained exact reopening and typed read
+refusals. The single structural facet, local IR references, schema and bounded
+reader contracts remain unchanged; existing schema/reader evidence remains valid.
+This host-only adoption does not qualify solver physics or external source files.

@@ -22,9 +22,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
-        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "a40435415a690ae515e0a65150b1e612fe0a4847"),
-        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "0e51429759165a13b2b2da968f968f8a8ee35155"),
+        .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"),
+        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "711d92a028689b983d082ca5030608e6caa81650"),
+        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "74562c48beb8c5b3a5996431b773dcd9ce12716d"),
         .package(
             url: "https://github.com/1amageek/database-kit.git",
             exact: "26.0809.4"
