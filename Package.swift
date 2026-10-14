@@ -24,7 +24,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "711d92a028689b983d082ca5030608e6caa81650"),
-        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "74562c48beb8c5b3a5996431b773dcd9ce12716d"),
+        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "166078cdf65b49216e03b4f0d8b2c67fc0524e3b"),
         .package(
             url: "https://github.com/1amageek/database-kit.git",
             exact: "26.0809.4"
