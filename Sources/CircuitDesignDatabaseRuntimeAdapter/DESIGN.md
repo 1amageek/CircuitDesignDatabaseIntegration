@@ -16,8 +16,8 @@ DesignDatabase projection in this supported profile.
 |---|---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Host integration | Composes targets | Preserve supported IR profile |
 | [Schema](../CircuitDesignDatabaseSchema/DESIGN.md) | depends on | Canonical state/pages/plan | Supplies structural data | Node/branch/instance references are IR-local |
-| [Database](../../../DesignDatabase/DESIGN.md) | depends on | Exact revision and public Runtime scope | Owns persistence/lifetime | Public facade only |
-| [CoreSpice](../../../CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | Structural meanings | Consumed through schema | Storage is not simulation qualification |
+| [Database](../../../../Foundation/DesignDatabase/DESIGN.md) | depends on | Exact revision and public Runtime scope | Owns persistence/lifetime | Public facade only |
+| [CoreSpice](../../../../Products/CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | Structural meanings | Consumed through schema | Storage is not simulation qualification |
 
 ## Architecture
 ```text

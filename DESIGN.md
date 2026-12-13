@@ -3,7 +3,7 @@
 ## Purpose and Scope
 
 Host-only circuit structural state and immutable mutation integration.
-Parent: [LSI](../DESIGN.md). Children are
+Parent: [LSI](../../DESIGN.md). Children are
 [Schema](Sources/CircuitDesignDatabaseSchema/DESIGN.md) and
 [Runtime](Sources/CircuitDesignDatabaseRuntimeAdapter/DESIGN.md).
 
@@ -20,8 +20,8 @@ API, solver, PWL shape validation or qualification policy is introduced.
 |---|---|---|---|---|
 | [Schema](Sources/CircuitDesignDatabaseSchema/DESIGN.md) | child | State and scalar patch | Parameter admission | Preserve value kind |
 | [Runtime](Sources/CircuitDesignDatabaseRuntimeAdapter/DESIGN.md) | child | Exact publication/read | SQLite-backed lifecycle | Preserve single structural facet |
-| [CoreSpice IR](../CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | Ordered realVector | Domain parameter authority | Exact revision is owned by Package.swift |
-| [DesignDatabase](../DesignDatabase/DESIGN.md) | depends on | Exact candidate publication | Storage authority | Payload framing and binding remain v1 |
+| [CoreSpice IR](../../Products/CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | Ordered realVector | Domain parameter authority | Exact revision is owned by Package.swift |
+| [DesignDatabase](../../Foundation/DesignDatabase/DESIGN.md) | depends on | Exact candidate publication | Storage authority | Payload framing and binding remain v1 |
 
 ## Architecture
 
@@ -40,7 +40,7 @@ without scalar coercion; failures remain typed.
 
 ## Verification and Change Impact
 
-The package manifest consumes the [CoreSpice host deployment contract](../CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
+The package manifest consumes the [CoreSpice host deployment contract](../../Products/CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
 
 Schema and parameter patch tests exercise the actual projection, canonical codec,
 public applier and failures. Existing runtime tests own immutable publication.

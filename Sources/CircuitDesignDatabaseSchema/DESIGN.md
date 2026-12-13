@@ -19,7 +19,7 @@ its immutable input unchanged. Source waveform meaning belongs to CoreSpice.
 | Design | Relationship | Contract Used | Summary | Cautions |
 |---|---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Exact dependency adoption | Host integration | The pinned CoreSpice revision is the domain authority |
-| [CoreSpice IR](../../../CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | ParameterValue and BehavioralVariable | Canonical values and dynamic expression variables | Numeric interpretation and physical binding are not schema-owned |
+| [CoreSpice IR](../../../../Products/CoreSpice/Sources/CoreSpiceIR/DESIGN.md) | depends on | ParameterValue and BehavioralVariable | Canonical values and dynamic expression variables | Numeric interpretation and physical binding are not schema-owned |
 
 ## Architecture
 
