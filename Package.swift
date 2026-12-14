@@ -22,9 +22,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"),
-        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "711d92a028689b983d082ca5030608e6caa81650"),
-        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "166078cdf65b49216e03b4f0d8b2c67fc0524e3b"),
+        .package(url: "https://github.com/1amageek/CircuiteFoundation.git", exact: "26.1021.1"),
+        .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "de202c729d1a1eb2d3aa6a3e2bbe1a12913eb058"),
+        .package(url: "https://github.com/1amageek/CoreSpice.git", revision: "2b22cd478a03e2d119587d583b3e8e8a870f3de8"),
         .package(
             url: "https://github.com/1amageek/database-kit.git",
             exact: "26.0809.4"
@@ -33,6 +33,8 @@ let package = Package(
             url: "https://github.com/1amageek/database-types.git",
             exact: "26.0730.0"
         ),
+        // Resolve the framework namespace API without importing StorageKit.
+        .package(url: "https://github.com/1amageek/storage-kit.git", exact: "26.0807.0"),
         .package(
             url: "https://github.com/1amageek/database-framework.git",
             exact: "26.0809.1",
