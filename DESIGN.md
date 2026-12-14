@@ -57,3 +57,12 @@ source-artifact-changing replacement, retained exact reopening and typed read
 refusals. The single structural facet, local IR references, schema and bounded
 reader contracts remain unchanged; existing schema/reader evidence remains valid.
 This host-only adoption does not qualify solver physics or external source files.
+
+## Public simulator dependency for graded sampling
+
+The manifest selects the public simulator used by the SPICE profile adapter.
+The schema still consumes CoreSpiceIR only. Require unchanged IR sources,
+canonical parameter and vector round trips, typed scalar patch refusals and
+the actual SQLite candidate publication and reopening tests on clean HTTPS
+checkouts. Solver execution and host-wide dependency resolution have separate
+verification owners.
