@@ -1,22 +1,22 @@
-# Circuit DesignDatabase Integration
+# CircuitDesignDatabaseIntegration
 
-This package owns the host-only persistence integration for canonical structural
-electrical circuits.
+Host-only DesignDatabase integration for structural SPICE circuits, devices, nodes,
+parameters, and exact dependency bindings.
 
-| Product | Responsibility |
+## Responsibility
+
+| This package owns | This package does not own |
 |---|---|
-| `CircuitDesignDatabaseSchema` | Locator-free node, branch, instance, parameter, expression, exact SPICE source identity, pure exact-target parameter patching, canonical paging, and mutation-plan compilation |
-| `CircuitDesignDatabaseRuntimeAdapter` | Immutable runtime contribution, bounded snapshot reads, domain validation, and content-addressed candidate publication |
+| `CircuitDesignDatabaseSchema`: canonical circuit representation, validation, and paging | SPICE simulation or numerical analysis |
+| `CircuitDesignDatabaseRuntimeAdapter`: exact-base plan compilation and bounded snapshots | DesignDatabase backend/provider selection |
+| Stable circuit object identity and exact PDK/model source bindings | FlowRuntime, review, approval, or release policy |
+| IR → candidate → exact snapshot → IR round-trip evidence | Simulation, LVS, or electrical verdict evidence |
 
-The portable `CoreSpiceIR` package remains independent of DesignDatabase. Solver
-state, waveforms, convergence diagnostics, and analysis verdicts remain evidence
-bound to an exact revision. Photonic circuit state is rejected with a typed error
-until the independent P1 photonic integration is available.
+Engine results remain exact-revision evidence and are not stored as circuit state.
 
-Numeric repair uses `CircuitDatabaseParameterPatchApplying` before persistence.
-Each patch names one exact instance and one existing parameter. The applier is
-pure and atomic: it returns a fully validated canonical state or a typed failure;
-it does not select a database, publish a revision, or infer an ambiguous target.
-The caller must also supply the exact content identity of the patched SPICE
-artifact; retaining the base state's source identity after a numeric edit is
-rejected.
+## Verification
+
+```bash
+swift build --build-tests -j 4 \
+  -Xswiftc -Xfrontend -Xswiftc -disable-round-trip-debug-types
+```
