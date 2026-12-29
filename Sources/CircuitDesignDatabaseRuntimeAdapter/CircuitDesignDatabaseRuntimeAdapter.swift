@@ -193,13 +193,7 @@ public struct CircuitDesignDatabaseRuntimeAdapter:
         return DesignDiagnostic(
             code: .trusted(code),
             severity: .error,
-            summary: String(describing: error),
-            suggestedActions: [
-                SuggestedAction(
-                    code: "update_circuit_candidate",
-                    summary: "Update the structural circuit candidate and retry."
-                ),
-            ]
+            summary: String(describing: error)
         )
     }
 }

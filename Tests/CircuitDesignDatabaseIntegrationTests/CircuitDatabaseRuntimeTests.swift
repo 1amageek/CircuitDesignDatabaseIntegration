@@ -103,6 +103,7 @@ struct CircuitDatabaseRuntimeTests {
             _ = await snapshot.close()
             throw error
         }
+        try await expectRejectionWithoutProposal(of: plan, through: handle)
         let operationID = try DesignDatabaseOperationID(
             rawValue: "import-structural-circuit"
         )
@@ -281,6 +282,63 @@ struct CircuitDatabaseRuntimeTests {
 
     private func digest(_ value: String) throws -> ContentDigest {
         try CircuitDatabaseDigesting.sha256(Array(value.utf8))
+    }
+
+    /// Submits undecodable circuit state and checks that its diagnostic states only the failure.
+    private func expectRejectionWithoutProposal(
+        of plan: DesignMutationPlan,
+        through handle: any DesignDatabaseHandle
+    ) async throws {
+        let digester = SHA256ContentDigester()
+        let valid = try #require(plan.segments.first)
+        let payload = Array("{}".utf8)
+        let segment = try DesignMutationPlanSegment(
+            id: valid.id,
+            schemaID: valid.schemaID,
+            schemaVersion: valid.schemaVersion,
+            adapterVersion: valid.adapterVersion,
+            targetFacet: valid.targetFacet,
+            payload: payload,
+            payloadDigest: try DesignMutationPlanDigest.payload(payload, using: digester),
+            expectedWriteCount: valid.expectedWriteCount
+        )
+        let invalid = DesignMutationPlan(
+            databaseID: plan.databaseID,
+            baseRevision: plan.baseRevision,
+            designSchemaBundleDigest: plan.designSchemaBundleDigest,
+            dependencyRootDigest: plan.dependencyRootDigest,
+            semanticDependencyGraphDigest: plan.semanticDependencyGraphDigest,
+            sourceEvidenceDigest: plan.sourceEvidenceDigest,
+            budget: plan.budget,
+            segments: [segment],
+            planDigest: try DesignMutationPlanDigest.plan(
+                databaseID: plan.databaseID,
+                baseRevision: plan.baseRevision,
+                designSchemaBundleDigest: plan.designSchemaBundleDigest,
+                dependencyRootDigest: plan.dependencyRootDigest,
+                semanticDependencyGraphDigest: plan.semanticDependencyGraphDigest,
+                sourceEvidenceDigest: plan.sourceEvidenceDigest,
+                budget: plan.budget,
+                segments: [segment],
+                using: digester
+            )
+        )
+        let operationID = try DesignDatabaseOperationID(rawValue: "reject-invalid-circuit")
+        let result = try await handle.submit(DesignCommitSubmission(
+            operationID: operationID,
+            plan: invalid,
+            requestDigest: try DesignMutationPlanDigest.request(
+                operationID: operationID,
+                planDigest: invalid.planDigest,
+                using: digester
+            )
+        ))
+        guard case .rejected(let rejection) = result,
+              case .validationFailed(let diagnostics, _) = rejection.reason else {
+            throw CircuitDatabaseRuntimeTestFailure("Expected a validation rejection, got \(result)")
+        }
+        #expect(diagnostics.map(\.code.rawValue) == ["CIRCUIT_PAYLOAD_INVALID"])
+        #expect(diagnostics.allSatisfy { $0.suggestedActions.isEmpty })
     }
 }
 
